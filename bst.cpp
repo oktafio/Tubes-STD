@@ -33,7 +33,7 @@ void insertBST(adrNode &root, adrPengguna p) {
 }
 
 adrNode searchBST(adrNode root, int key) {
-    // I.S. : root terdefinisi
+    // I.S. : root terdefinisi, key terdefinisi
     // F.S. : mengembalikan node dengan key yang dicari, nullptr jika tidak ada
     adrNode hasil = nullptr;
     if (root != nullptr) {
@@ -49,7 +49,7 @@ adrNode searchBST(adrNode root, int key) {
 }
 
 void deleteBST(adrNode &root, int key) {
-    // I.S. : root terdefinisi
+    // I.S. : root terdefinisi, key terdefinisi
     // F.S. : node dengan key terhapus dari tree (kasus daun, satu anak, dua anak),
     //        jika key tidak ada maka tree tidak berubah.
     //        data pengguna di MLL tidak ikut terhapus
@@ -60,21 +60,17 @@ void deleteBST(adrNode &root, int key) {
             deleteBST(root->right, key);
         } else {
             if (root->left == nullptr && root->right == nullptr) {
-                // kasus daun
                 delete root;
                 root = nullptr;
             } else if (root->left == nullptr) {
-                // satu anak (kanan)
                 adrNode hapus = root;
                 root = root->right;
                 delete hapus;
             } else if (root->right == nullptr) {
-                // satu anak (kiri)
                 adrNode hapus = root;
                 root = root->left;
                 delete hapus;
             } else {
-                // dua anak: diganti dengan node terkecil di subtree kanan
                 adrNode pengganti = minBST(root->right);
                 root->key = pengganti->key;
                 root->data = pengganti->data;
@@ -180,7 +176,7 @@ void tampilInfoBST(adrNode root) {
 }
 
 void tampilProfilBST(adrNode root, int idUser) {
-    // I.S. : root terdefinisi
+    // I.S. : root terdefinisi, idUser terdefinisi
     // F.S. : profil pengguna dengan id idUser tampil beserta jumlah profil pengguna,
     //        jika tidak ketemu tampil pesan
     adrNode n = searchBST(root, idUser);
@@ -193,7 +189,7 @@ void tampilProfilBST(adrNode root, int idUser) {
 }
 
 void tampilBacaanBST(adrNode root, int idUser) {
-    // I.S. : root terdefinisi
+    // I.S. : root terdefinisi, idUser terdefinisi
     // F.S. : daftar bacaan pengguna dengan id idUser tampil beserta jumlah buku yang sudah dibaca,
     //        jika tidak ketemu tampil pesan
     adrNode n = searchBST(root, idUser);

@@ -1,4 +1,4 @@
-#include "bst.h"
+#include "dummy.h"
 
 int main() {
     ListPengguna LP;
@@ -9,44 +9,10 @@ int main() {
     createListBuku(LB);
     createBST(root);
 
-    // ===== data dummy pengguna =====
-    int idUserArr[7] = {1, 2, 3, 4, 5, 6, 7};
-    string usernameArr[7] = {"okta_o", "bela_b", "citra_c", "doni_d", "eka_e", "faisal_f", "gina_g"};
-    string namaArr[7] = {"Okta", "Bela", "Citra", "Doni", "Eka", "Faisal", "Gina"};
-    string tglArr[7] = {"2020-11-30", "2021-07-21", "2022-09-14", "2022-03-10", "2021-02-18", "2023-01-05", "2023-06-25"};
-    string emailArr[7] = {"okta@mail.com", "bela@mail.com", "citra@mail.com", "doni@mail.com", "eka@mail.com", "faisal@mail.com", "gina@mail.com"};
-
-    // ===== data dummy buku =====
-    int idBukuArr[6] = {1, 2, 3, 4, 5, 6};
-    string judulArr[6] = {"Jaringan Komputer", "Sistem Operasi", "Kecerdasan Artifisial", "Keamanan Siber", "Laskar Pelangi", "Bumi"};
-    string penulisArr[6] = {"Dr. Budi Santoso", "Dr. Rina Wulandari", "Prof. Ahmad Fauzi", "Dr. Siti Rahmawati", "Andrea Hirata", "Tere Liye"};
-    string isbnArr[6] = {"978-001", "978-002", "978-003", "978-004", "978-005", "978-006"};
-    string genreArr[6] = {"teknologi", "teknologi", "teknologi", "teknologi", "novel", "novel"};
-    string penerbitArr[6] = {"Informatika", "Andi", "Informatika", "Andi", "Bentang", "Gramedia"};
-    int halamanArr[6] = {320, 450, 380, 300, 529, 440};
-
-    // ===== data dummy bacaan (relasi pengguna - buku) =====
-    int relUserArr[12] = {1, 1, 1, 2, 2, 3, 3, 4, 4, 5, 6, 7};
-    int relBukuArr[12] = {1, 3, 4, 1, 5, 3, 4, 2, 6, 1, 3, 4};
-    int relRatingArr[12] = {5, 4, 5, 4, 3, 5, 4, 4, 5, 3, 4, 5};
-    string relUlasanArr[12] = {
-        "materinya jelas", "menarik dan menantang", "sangat membantu", "mudah dipahami", "inspiratif", "banyak contoh",
-        "praktis", "lengkap", "ceritanya menarik", "lumayan", "bermanfaat", "bagus"
-    };
-    string relMulaiArr[12] = {
-        "2024-01-01", "2024-01-15", "2024-02-01", "2024-01-05", "2024-03-01", "2024-01-20",
-        "2024-02-10", "2024-02-15", "2024-03-05", "2024-01-25", "2024-02-20", "2024-03-10"
-    };
-    string relSelesaiArr[12] = {
-        "2024-01-10", "2024-01-25", "2024-02-12", "2024-01-18", "2024-03-12", "2024-01-30",
-        "2024-02-22", "2024-02-28", "2024-03-20", "2024-02-05", "2024-03-01", "2024-03-18"
-    };
-
-    int pilihan, idx, n, skip;
-    int idUser, idBuku;
+    int pilihan, idUser, idBuku, idBukuY;
+    string bulan;
     adrPengguna p;
     adrBuku b;
-    adrRelasi r;
 
     do {
         cout << "\n==================================================" << endl;
@@ -74,8 +40,12 @@ int main() {
         cout << "  12. hapus buku" << endl;
         cout << "  13. hapus pengguna" << endl;
         cout << "--------------------------------------------------" << endl;
-        cout << " [ STATISTIK ]" << endl;
-        cout << "  15. statistik pengguna" << endl;
+        cout << " [ STATISTIK & ANALISIS ]" << endl;
+        cout << "  15. statistik pengguna (BST)" << endl;
+        cout << "  16. pola bacaan (baca buku X juga baca buku Y)" << endl;
+        cout << "  17. genre paling populer pada bulan tertentu" << endl;
+        cout << "  18. rata-rata rating sebuah buku" << endl;
+        cout << "  19. rata-rata waktu penyelesaian baca buku" << endl;
         cout << "--------------------------------------------------" << endl;
         cout << "  0. keluar" << endl;
         cout << "==================================================" << endl;
@@ -83,100 +53,20 @@ int main() {
         cin >> pilihan;
 
         if (pilihan == 1) {
-            cout << "id pengguna yang tersedia: 1 sampai 7" << endl;
+            cout << "id pengguna yang tersedia: 1 sampai " << JML_DUMMY_PENGGUNA << endl;
             cout << "masukkan id pengguna: ";
             cin >> idUser;
-
-            idx = 0;
-            while (idx < 7 && idUserArr[idx] != idUser) {
-                idx++;
-            }
-
-            if (idx == 7) {
-                cout << "id pengguna " << idUser << " tidak ada di data" << endl;
-            } else if (findPengguna(LP, idUser) != nullptr) {
-                cout << "pengguna dengan id " << idUser << " sudah diinput" << endl;
-            } else {
-                cout << "\ndata pengguna" << endl;
-                cout << "id: " << idUserArr[idx] << endl;
-                cout << "username: " << usernameArr[idx] << endl;
-                cout << "nama: " << namaArr[idx] << endl;
-                cout << "tanggal bergabung: " << tglArr[idx] << endl;
-                cout << "email: " << emailArr[idx] << endl;
-
-                p = allocatePengguna(idUserArr[idx], usernameArr[idx], namaArr[idx], tglArr[idx], emailArr[idx]);
-                insertLastPengguna(LP, p);
-                insertBST(root, p);
-                cout << "pengguna berhasil ditambahkan" << endl;
-            }
+            inputDummyPengguna(LP, root, idUser);
         } else if (pilihan == 2) {
-            cout << "id buku yang tersedia: 1 sampai 6" << endl;
+            cout << "id buku yang tersedia: 1 sampai " << JML_DUMMY_BUKU << endl;
             cout << "masukkan id buku: ";
             cin >> idBuku;
-
-            idx = 0;
-            while (idx < 6 && idBukuArr[idx] != idBuku) {
-                idx++;
-            }
-
-            if (idx == 6) {
-                cout << "id buku " << idBuku << " tidak ada di data" << endl;
-            } else if (findBuku(LB, idBuku) != nullptr) {
-                cout << "buku dengan id " << idBuku << " sudah diinput" << endl;
-            } else {
-                cout << "\ndata buku" << endl;
-                cout << "id: " << idBukuArr[idx] << endl;
-                cout << "judul: " << judulArr[idx] << endl;
-                cout << "penulis: " << penulisArr[idx] << endl;
-                cout << "isbn: " << isbnArr[idx] << endl;
-                cout << "genre: " << genreArr[idx] << endl;
-                cout << "penerbit: " << penerbitArr[idx] << endl;
-                cout << "jumlah halaman: " << halamanArr[idx] << endl;
-
-                b = allocateBuku(idBukuArr[idx], judulArr[idx], penulisArr[idx], isbnArr[idx], genreArr[idx], penerbitArr[idx], halamanArr[idx]);
-                insertFirstBuku(LB, b);
-                cout << "buku berhasil ditambahkan" << endl;
-            }
+            inputDummyBuku(LB, idBuku);
         } else if (pilihan == 3) {
-            cout << "id pengguna yang tersedia: 1 sampai 7" << endl;
+            cout << "id pengguna yang tersedia: 1 sampai " << JML_DUMMY_PENGGUNA << endl;
             cout << "masukkan id pengguna: ";
             cin >> idUser;
-
-            p = findPengguna(LP, idUser);
-            if (p == nullptr) {
-                cout << "pengguna dengan id " << idUser << " belum diinput (menu 1)" << endl;
-            } else {
-                cout << "\nbacaan " << p->info.nama << "(ID " << idUser << ")" << endl;
-                n = 0;
-                skip = 0;
-                for (idx = 0; idx < 12; idx++) {
-                    if (relUserArr[idx] == idUser) {
-                        b = findBuku(LB, relBukuArr[idx]);
-                        if (b == nullptr) {
-                            cout << "--------------------------------" << endl;
-                            cout << judulArr[relBukuArr[idx] - 1] << "(ID " << relBukuArr[idx] << ") dilewati, buku belum diinput (menu 2)" << endl;
-                            skip++;
-                        } else if (findRelasi(p, relBukuArr[idx]) == nullptr) {
-                            cout << "--------------------------------" << endl;
-                            cout << "buku: " << b->info.judul << "(ID " << b->info.idBuku << ")" << endl;
-                            cout << "rating: " << relRatingArr[idx] << endl;
-                            cout << "ulasan: " << relUlasanArr[idx] << endl;
-                            cout << "tanggal mulai baca: " << relMulaiArr[idx] << endl;
-                            cout << "tanggal selesai baca: " << relSelesaiArr[idx] << endl;
-
-                            r = allocateRelasi(idUser, relBukuArr[idx], relRatingArr[idx], relUlasanArr[idx], relMulaiArr[idx], relSelesaiArr[idx], b);
-                            insertSortedRelasi(p, r);
-                            n++;
-                        }
-                    }
-                }
-                cout << "--------------------------------" << endl;
-                cout << n << " bacaan berhasil ditambahkan";
-                if (skip > 0) {
-                    cout << ", " << skip << " dilewati karena bukunya belum diinput";
-                }
-                cout << endl;
-            }
+            inputDummyRelasi(LP, LB, idUser);
         } else if (pilihan == 4) {
             if (LP.first == nullptr) {
                 cout << "belum ada pengguna" << endl;
@@ -276,6 +166,24 @@ int main() {
         } else if (pilihan == 15) {
             cout << "\n===== STATISTIK PENGGUNA =====" << endl;
             tampilInfoBST(root);
+        } else if (pilihan == 16) {
+            cout << "masukkan id buku X: ";
+            cin >> idBuku;
+            cout << "masukkan id buku Y: ";
+            cin >> idBukuY;
+            tampilPolaBacaanBuku(LP, LB, idBuku, idBukuY);
+        } else if (pilihan == 17) {
+            cout << "masukkan bulan (format YYYY-MM, contoh 2026-01): ";
+            cin >> bulan;
+            tampilGenrePopulerBulan(LP, bulan);
+        } else if (pilihan == 18) {
+            cout << "masukkan id buku: ";
+            cin >> idBuku;
+            tampilRataRatingBuku(LP, LB, idBuku);
+        } else if (pilihan == 19) {
+            cout << "masukkan id buku: ";
+            cin >> idBuku;
+            tampilRataWaktuBacaBuku(LP, LB, idBuku);
         } else if (pilihan == 0) {
             cout << "program selesai" << endl;
         } else {
