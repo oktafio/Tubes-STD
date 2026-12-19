@@ -5,7 +5,7 @@
 
 const int JML_DUMMY_PENGGUNA = 4;
 const int JML_DUMMY_BUKU = 10;
-const int JML_DUMMY_RELASI = 36;
+const int JML_DUMMY_RELASI = 16;
 
 // I.S. : LP dan root terdefinisi (boleh kosong), idUser terdefinisi
 // F.S. : pengguna dengan id idUser dari data dummy ditambahkan ke LP dan BST

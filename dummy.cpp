@@ -7,7 +7,7 @@ void inputDummyPengguna(ListPengguna &LP, adrNode &root, int idUser) {
     string usernameArr[JML_DUMMY_PENGGUNA] = {"oktafiana", "fiana_f", "fifi_f", "ana_a"};
     string namaArr[JML_DUMMY_PENGGUNA] = {"Oktafiana", "Fiana", "Fifi", "Ana"};
     string tglArr[JML_DUMMY_PENGGUNA] = {"2026-01-01", "2026-01-02", "2026-01-03", "2026-01-04"};
-    string emailArr[JML_DUMMY_PENGGUNA] = {"oktafiana@mail.com", "fiana@mail.com", "fifi@mail.com", "ana@mail.com"};
+    string emailArr[JML_DUMMY_PENGGUNA] = {"oktafiana@gmail.com", "fiana@gmail.com", "fifi@gmail.com", "ana@gmail.com"};
 
     int idx = 0;
     while (idx < JML_DUMMY_PENGGUNA && idUserArr[idx] != idUser) {
@@ -97,42 +97,42 @@ void inputDummyRelasi(ListPengguna &LP, ListBuku LB, int idUser) {
         "Atomic Habits", "Filosofi Teras", "Negeri 5 Menara", "Clean Code"
     };
 
-    // Tiap pengguna membaca 9 buku unik, tersebar di bulan 2026-01 s.d. 2026-12
+    // Tiap pengguna membaca 4 buku (total 16 relasi)
     int relUserArr[JML_DUMMY_RELASI] = {
-        1, 1, 1, 1, 1, 1, 1, 1, 1,
-        2, 2, 2, 2, 2, 2, 2, 2, 2,
-        3, 3, 3, 3, 3, 3, 3, 3, 3,
-        4, 4, 4, 4, 4, 4, 4, 4, 4
+        1, 1, 1, 1,
+        2, 2, 2, 2,
+        3, 3, 3, 3,
+        4, 4, 4, 4
     };
     int relBukuArr[JML_DUMMY_RELASI] = {
-        1, 2, 3, 4, 5, 6, 7, 8, 9,
-        1, 2, 3, 4, 5, 6, 7, 8, 9,
-        1, 2, 3, 4, 5, 6, 7, 8, 9,
-        1, 2, 3, 4, 5, 6, 7, 8, 9
+        1, 3, 5, 7,
+        1, 2, 6, 8,
+        3, 4, 7, 9,
+        2, 5, 8, 10
     };
     int relRatingArr[JML_DUMMY_RELASI] = {
-        4, 5, 4, 5, 4, 5, 4, 5, 4,
-        5, 4, 5, 4, 5, 4, 5, 4, 5,
-        4, 5, 4, 5, 4, 5, 4, 5, 4,
-        5, 4, 5, 4, 5, 4, 5, 4, 5
+        5, 4, 5, 4,
+        4, 5, 4, 5,
+        5, 4, 5, 4,
+        4, 5, 4, 5
     };
     string relUlasanArr[JML_DUMMY_RELASI] = {
-        "materinya jelas dan runtut", "konsep dasar lengkap", "menarik dan menantang", "sangat membantu", "sangat inspiratif", "seru dan imajinatif", "praktis untuk kebiasaan", "menenangkan pikiran", "bagus untuk motivasi",
-        "materinya jelas dan runtut", "konsep dasar lengkap", "menarik dan menantang", "sangat membantu", "sangat inspiratif", "seru dan imajinatif", "praktis untuk kebiasaan", "menenangkan pikiran", "bagus untuk motivasi",
-        "materinya jelas dan runtut", "konsep dasar lengkap", "menarik dan menantang", "sangat membantu", "sangat inspiratif", "seru dan imajinatif", "praktis untuk kebiasaan", "menenangkan pikiran", "bagus untuk motivasi",
-        "materinya jelas dan runtut", "konsep dasar lengkap", "menarik dan menantang", "sangat membantu", "sangat inspiratif", "seru dan imajinatif", "praktis untuk kebiasaan", "menenangkan pikiran", "bagus untuk motivasi"
+        "materinya jelas", "menarik dan menantang", "sangat inspiratif", "praktis untuk kebiasaan",
+        "mudah dipahami", "konsep dasar lengkap", "seru dan imajinatif", "menenangkan pikiran",
+        "banyak contoh kasus", "langsung bisa dipraktikkan", "mudah diikuti", "bagus untuk motivasi",
+        "materi cukup lengkap", "ceritanya menyentuh", "perspektif baru", "kode jadi lebih rapi"
     };
     string relMulaiArr[JML_DUMMY_RELASI] = {
-        "2026-01-02", "2026-04-07", "2026-07-12", "2026-10-12", "2026-02-02", "2026-05-07", "2026-03-02", "2026-06-12", "2026-09-07",
-        "2026-01-07", "2026-05-12", "2026-08-02", "2026-11-02", "2026-02-07", "2026-04-12", "2026-03-07", "2026-07-07", "2026-12-02",
-        "2026-03-12", "2026-06-02", "2026-08-07", "2026-11-07", "2026-01-12", "2026-09-02", "2026-02-12", "2026-10-02", "2026-12-07",
-        "2026-04-02", "2026-06-07", "2026-09-12", "2026-12-12", "2026-05-02", "2026-08-12", "2026-07-02", "2026-10-07", "2026-11-12"
+        "2026-01-02", "2026-02-05", "2026-03-01", "2026-04-03",
+        "2026-01-05", "2026-02-10", "2026-03-06", "2026-04-08",
+        "2026-01-10", "2026-02-12", "2026-03-10", "2026-04-12",
+        "2026-01-14", "2026-02-16", "2026-03-15", "2026-04-15"
     };
     string relSelesaiArr[JML_DUMMY_RELASI] = {
-        "2026-01-11", "2026-04-16", "2026-07-21", "2026-10-21", "2026-02-11", "2026-05-16", "2026-03-11", "2026-06-21", "2026-09-16",
-        "2026-01-17", "2026-05-22", "2026-08-12", "2026-11-12", "2026-02-17", "2026-04-22", "2026-03-17", "2026-07-17", "2026-12-12",
-        "2026-03-20", "2026-06-10", "2026-08-15", "2026-11-15", "2026-01-20", "2026-09-10", "2026-02-20", "2026-10-10", "2026-12-15",
-        "2026-04-11", "2026-06-16", "2026-09-21", "2026-12-21", "2026-05-11", "2026-08-21", "2026-07-11", "2026-10-16", "2026-11-21"
+        "2026-01-12", "2026-02-15", "2026-03-11", "2026-04-13",
+        "2026-01-15", "2026-02-20", "2026-03-16", "2026-04-18",
+        "2026-01-20", "2026-02-22", "2026-03-20", "2026-04-22",
+        "2026-01-24", "2026-02-26", "2026-03-25", "2026-04-25"
     };
 
     adrPengguna p = findPengguna(LP, idUser);
